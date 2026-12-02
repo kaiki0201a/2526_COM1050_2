@@ -1,0 +1,46 @@
+from collections import defaultdict
+
+class Solution:
+    def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
+        n = len(s)
+        parent = list(range(n))
+        size = [1] * n
+
+        def root(i):
+            while i != parent[i]:
+                parent[i] = parent[parent[i]]  # path compression (halving)
+                i = parent[i]
+            return i
+
+        def union(p, q):
+            i, j = root(p), root(q)
+            if i == j:
+                return
+            if size[i] < size[j]:
+                i, j = j, i
+            parent[j] = i
+            size[i] += size[j]
+
+        for a, b in pairs:
+            union(a, b)
+
+        # Gom nhom cac id thuoc root(i) vao group[root(i)]
+        groups = [[] for _ in range(n)]
+        for i in range(n):
+            groups[root(i)].append(i)
+
+
+        res = [""] * n
+
+        # Luc nay idxs la index thuoc cung mot group, ta se sort char cung idx
+        for idxs in groups:
+            if not idxs:
+                continue
+
+            chars = sorted(s[i] for i in idxs)
+            for i, c in zip(idxs, chars):
+                res[i] = c
+
+        return "".join(res)
+
+        
