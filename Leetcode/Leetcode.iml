@@ -12,6 +12,7 @@
       <sourceFolder url="file://$MODULE_DIR$/05. Searching" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/13. Dynamic_Programming" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/15. Matrix" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/08. Stack_Queue" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
